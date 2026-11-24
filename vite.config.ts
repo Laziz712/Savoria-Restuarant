@@ -48,9 +48,17 @@ export default defineConfig(() => {
               purpose: 'maskable',
             },
           ],
+          related_applications: [
+            {
+              platform: 'play',
+              url: 'https://savoria-restaurant.uz/savoria.apk',
+              id: 'uz.savoria_restaurant.twa',
+            },
+          ],
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+          navigateFallbackDenylist: [/^\/api\//, /\/savoria\.apk$/i],
         },
         devOptions: {
           enabled: true,

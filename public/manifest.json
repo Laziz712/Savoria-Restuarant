@@ -49,5 +49,12 @@
       "url": "/ofitsiant",
       "icons": [{ "src": "/icon-512.svg", "sizes": "192x192" }]
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://savoria-restaurant.uz/savoria.apk",
+      "id": "uz.savoria_restaurant.twa"
+    }
   ]
 }
