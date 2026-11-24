@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRestaurant, AdminSubTab } from '../context/RestaurantContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { PWAInstallPrompt } from './PWAInstallBanner';
 import { 
   Volume2, VolumeX, ShoppingBag, ShieldCheck, Lock, LogOut, 
   UtensilsCrossed, Menu, X, ChevronRight, Receipt, Utensils, 
@@ -613,8 +614,13 @@ export const Navbar: React.FC = () => {
                 </div>
               </div>
 
-              {/* Audio Settings */}
+              {/* Audio Settings & PWA Install */}
               <div className="space-y-2 pt-2 border-t border-[#1e2232]">
+                <PWAInstallPrompt
+                  variant="menu"
+                  onAction={() => setIsMobileMenuOpen(false)}
+                />
+
                 <button
                   onClick={toggleSound}
                   className="w-full flex items-center justify-between p-3 rounded-xl bg-[#131520] border border-[#23273a] text-neutral-300 hover:text-white text-xs transition-colors"

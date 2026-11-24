@@ -18,7 +18,7 @@ import { QrDigitalMenuView } from './views/QrDigitalMenuView';
 import { LandingPageView } from './views/LandingPageView';
 import { SuperadminDashboardView } from './views/SuperadminDashboardView';
 import { TenantBanner } from './components/TenantBanner';
-import { InstallAppBanner } from './components/InstallAppBanner';
+import { PWAInstallPrompt, OfflineIndicator } from './components/PWAInstallBanner';
 import { 
   ShoppingBag, UtensilsCrossed, ShieldCheck, Lock, Mail, Instagram, Bell,
   AlertTriangle, Home, Sparkles, PlusCircle
@@ -150,10 +150,11 @@ const AppContent: React.FC = () => {
     );
   }
 
-    if (isMenuOnlyMode) {
+  // When QR code is scanned or table mode is active: Render strictly the pure OsonMenu-style Digital QR Menu!
+  if (isMenuOnlyMode) {
     return (
       <div className="min-h-screen bg-[#08090f] text-[#eaeaea] font-sans selection:bg-[#d4af37]/30 selection:text-white">
-        <InstallAppBanner />
+        <PWAInstallPrompt variant="banner" />
         <PushNotificationToast />
         <QrDigitalMenuView />
       </div>
@@ -162,9 +163,11 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#090a0f] text-[#eaeaea] flex flex-col font-sans selection:bg-[#d4af37]/30 selection:text-white overflow-x-clip w-full">
+      {/* Mobile PWA Install Check Banner (shown on mobile if not yet installed) */}
+      <PWAInstallPrompt variant="banner" />
+
       {/* Multi-Tenant SaaS Banner (Demo Mode, Subscription Expired/Warning) */}
       <TenantBanner />
-      <InstallAppBanner />
 
       {/* Top Navbar strictly containing Menyu, Ofitsiant and Admin Panel */}
       <Navbar />
@@ -505,6 +508,7 @@ export default function App() {
   return (
     <RestaurantProvider>
       <AppContent />
+      <OfflineIndicator />
     </RestaurantProvider>
   );
 }

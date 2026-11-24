@@ -7,6 +7,7 @@ import {
   Menu, X, ChevronRight
 } from 'lucide-react';
 import { SubscriptionCheckoutModal } from '../components/SubscriptionCheckoutModal';
+import { PWAInstallPrompt } from '../components/PWAInstallBanner';
 import { PlatformPricingConfig } from '../types';
 
 interface LandingPageViewProps {
@@ -96,6 +97,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
   return (
     <div className="min-h-screen bg-[#07080d] text-[#eaeaea] font-sans selection:bg-[#d4af37]/30 selection:text-white overflow-x-clip">
+      <PWAInstallPrompt variant="banner" />
+
       {/* Top SaaS Header */}
       <header className="sticky top-0 z-40 bg-[#0a0c14]/95 backdrop-blur-md border-b border-[#1f2335]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
@@ -228,6 +231,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
                 <span>Sotib Olish</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+
+              <PWAInstallPrompt
+                variant="menu"
+                onAction={() => setIsMobileMenuOpen(false)}
+              />
             </div>
 
             {/* Section Links */}
