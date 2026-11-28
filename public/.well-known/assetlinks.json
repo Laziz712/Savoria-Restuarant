@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "uz.savoria_restaurant.twa",
       "sha256_cert_fingerprints": [
-        "B4:E0:A7:B4:C3:67:09:68:24:8C:47:03:E0:E5:D7:4B:4B:91:1B:9F:CA:4D:07:5E:D1:C6:91:08:69:BC:C3:29"
+        "B4:E0:A7:B4:C3:67:09:68:24:8C:47:03:E0:E5:D7:4B:4B:91:1B:9F:CA:4D:07:5E:D1:C6:91:08:69:BC:C3:29",
+        "11:26:75:0F:42:76:F7:44:46:77:B2:EE:18:3A:1F:C0:30:9C:A6:DB:24:58:12:49:C0:AB:39:5E:82:E9:F4:40"
       ]
     }
   }
