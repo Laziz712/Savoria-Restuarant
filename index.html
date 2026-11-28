@@ -21,6 +21,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      // Ilova (TWA) ikonkadan ochilganda oxirgi ochilgan restoranga o'tkazadi.
+      (function () {
+        try {
+          var reserved = ['admin','demo','superadmin','api','login','buy','pricing','settings','order','static','assets','favicon','manifest','savoria.apk'];
+          var path = location.pathname;
+          var m = path.match(/^\/([a-z0-9][a-z0-9_-]*)(\/|$)/i);
+          var slug = m ? m[1].toLowerCase() : '';
+          var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
+            document.referrer.indexOf('android-app://') === 0;
+
+          if (slug && reserved.indexOf(slug) === -1) {
+            // Faqat haqiqiy restoran bo'lsa eslab qolamiz
+            fetch('/api/tenants/' + encodeURIComponent(slug))
+              .then(function (r) { if (r.ok) localStorage.setItem('savoria_last_tenant', slug); })
+              .catch(function () {});
+          } else if (path === '/' && standalone) {
+            var last = localStorage.getItem('savoria_last_tenant');
+            if (last) location.replace('/' + last + '/');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body class="bg-[#0b0c10] text-[#eaeaea] font-sans antialiased selection:bg-[#d4af37]/30 selection:text-white">
     <div id="root"></div>
@@ -34,4 +57,3 @@
     </script>
   </body>
 </html>
-
