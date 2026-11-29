@@ -37,7 +37,8 @@
             fetch('/api/tenants/' + encodeURIComponent(slug))
               .then(function (r) { if (r.ok) localStorage.setItem('savoria_last_tenant', slug); })
               .catch(function () {});
-          } else if (path === '/' && standalone) {
+          } else if (path === '/' && standalone && location.search.indexOf('home=1') === -1) {
+            // ?home=1 bo'lsa (POS shortcut) asosiy sahifada qoladi
             var last = localStorage.getItem('savoria_last_tenant');
             if (last) location.replace('/' + last + '/');
           }
